@@ -426,14 +426,22 @@ textarea.input { min-height: 110px; font-family: ui-monospace, monospace; font-s
   .countdown, .feature { grid-template-columns: minmax(0, 1fr); }
   .countdown .art, .feature .art { display: none; }
   .card { padding: 18px; }
+  .card.pad-lg { padding: 20px; }
   .ex { grid-template-columns: minmax(0, 1fr); }
   .ex .en { grid-column: 1; grid-row: auto; }
   .distance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .match { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .mitem { font-size: 14px; padding: 8px 10px; }
   .fc { height: 300px; }
+  .seg { max-width: 100%; overflow-x: auto; }
+  .seg button { flex: none; white-space: nowrap; }
   .head-actions .icon-btn.help { display: none; }
   table { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .quick { grid-template-columns: minmax(0, 1fr); }
+  .main { padding-right: 12px; padding-left: 12px; }
+  .card, .card.pad-lg { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

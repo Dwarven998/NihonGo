@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Bell, CircleHelp, Layers, RotateCcw, Hourglass, Flame, BellOff } from 'lucide-react';
+import { Bell, CircleHelp, Layers, RotateCcw, Hourglass, Flame, BellOff, Moon, Sun } from 'lucide-react';
 import { streak, useAppState } from '../lib/store';
 import { examDaysLeft, vocabStats } from '../lib/metrics';
 import { Modal } from './ui';
@@ -8,6 +8,10 @@ export function Header({ title, sub, children }: { title: ReactNode; sub?: React
   const s = useAppState();
   const [open, setOpen] = useState(false);
   const [help, setHelp] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const savedTheme = document.documentElement.dataset.theme;
+    return savedTheme === 'dark' || (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  });
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,6 +32,16 @@ export function Header({ title, sub, children }: { title: ReactNode; sub?: React
   if (days === null) items.push({ icon: <Hourglass size={17} />, text: 'Set your exam date to get a countdown and daily plan', href: '#preferences' });
   if (st > 0) items.push({ icon: <Flame size={17} />, text: `${st}-day study streak — keep it going`, href: '#progress' });
   const initial = (s.profile.name.trim()[0] || '学').toUpperCase();
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem('nihongo-theme', nextTheme);
+    } catch {
+      // The current page still uses the selected theme when storage is unavailable.
+    }
+  };
 
   return (
     <div className="head">
@@ -37,6 +51,9 @@ export function Header({ title, sub, children }: { title: ReactNode; sub?: React
       </div>
       {children}
       <div className="head-actions">
+        <button className="icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+          {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
         <button className="icon-btn help" onClick={() => setHelp(true)} aria-label="Help">
           <CircleHelp size={20} />
         </button>
