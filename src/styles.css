@@ -413,6 +413,7 @@ textarea.input { min-height: 110px; font-family: ui-monospace, monospace; font-s
   .side.open { transform: none; }
   .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); z-index: 44; }
   .topbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar .mark { width: 38px; height: 38px; flex: none; }
   .topbar b { font-size: 16px; }
   .main { padding-top: 18px; }
   .lesson-layout { grid-template-columns: minmax(0, 1fr); }
